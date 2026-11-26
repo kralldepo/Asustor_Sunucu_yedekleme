@@ -396,17 +396,17 @@ Hostingde hiçbir arşiv veya geçici dosya birikmez; zip NAS'ta oluşur, kotan�
 
 ```mermaid
 flowchart TD
-    A["Hosting yedeği başlar"] --> F{"Site adresi girilmiş mi?"}
-    F -->|"Evet (hızlı mod)"| P["Geçici PHP yardımcısı yüklenir<br/>klasörleri hostingin kendi diskinde tarar<br/>dosyaları toplu paketlerle gönderir"]
-    F -->|"Hayır"| T["FTP / SFTP ile 6 paralel bağlantı"]
-    P --> C{"Dosya önceki yedekte aynı mı?<br/>boyut + değişiklik zamanı"}
+    A["Hosting yedeği başlar"] --> F{"Site adresi var mı?"}
+    F -->|"Evet: hızlı mod"| P["PHP yardımcısı<br/>hostingde tarar,<br/>toplu gönderir"]
+    F -->|"Hayır"| T["FTP / SFTP<br/>6 paralel bağlantı"]
+    P --> C{"Önceki yedekte<br/>aynısı var mı?"}
     T --> C
-    C -->|"Evet"| R["Önceki zip'ten kopyalanır<br/>(sağlama toplamı kontrolüyle)"]
-    C -->|"Hayır"| D["İndirilir"]
+    C -->|"Evet"| R["Önceki zip'ten<br/>kopyala"]
+    C -->|"Hayır"| D["İndir"]
     R --> Z[("ad_dosyalar_tarih.zip")]
     D --> Z
     A --> M["Veritabanları"]
-    M --> Y["PHP yardımcısı · Uzak MySQL · SSH mysqldump"]
+    M --> Y["PHP yardımcısı<br/>Uzak MySQL<br/>SSH mysqldump"]
     Y --> K[("ad_db_veritabani_tarih.zip")]
 ```
 

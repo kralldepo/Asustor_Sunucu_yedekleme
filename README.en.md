@@ -399,16 +399,16 @@ No archive or temporary file piles up on the hosting; the zip is built on the NA
 ```mermaid
 flowchart TD
     A["Hosting backup starts"] --> F{"Site URL set?"}
-    F -->|"Yes (fast mode)"| P["Temporary PHP helper is uploaded<br/>walks folders on the hosting's own disk<br/>sends files in bulk packages"]
-    F -->|"No"| T["FTP / SFTP with 6 parallel connections"]
-    P --> C{"Same file in the previous backup?<br/>size + modification time"}
+    F -->|"Yes: fast mode"| P["PHP helper<br/>walks the hosting,<br/>sends in bulk"]
+    F -->|"No"| T["FTP / SFTP<br/>6 parallel connections"]
+    P --> C{"Same file in the<br/>previous backup?"}
     T --> C
-    C -->|"Yes"| R["Copied from the previous zip<br/>(checksum verified)"]
-    C -->|"No"| D["Downloaded"]
+    C -->|"Yes"| R["Copy from the<br/>previous zip"]
+    C -->|"No"| D["Download"]
     R --> Z[("name_dosyalar_date.zip")]
     D --> Z
     A --> M["Databases"]
-    M --> Y["PHP helper · Remote MySQL · SSH mysqldump"]
+    M --> Y["PHP helper<br/>Remote MySQL<br/>SSH mysqldump"]
     Y --> K[("name_db_database_date.zip")]
 ```
 
