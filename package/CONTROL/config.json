@@ -1,0 +1,44 @@
+{
+   "general": {
+      "package": "remoterunner",
+      "name": "Remote Runner",
+      "version": "__VERSION__",
+      "depends": [],
+      "conflicts": [],
+      "developer": "Remote Runner",
+      "maintainer": "Remote Runner",
+      "email": "",
+      "website": "",
+      "architecture": "__ARCH__",
+      "firmware": "4.0.0"
+   },
+   "adm-desktop": {
+      "app": {
+         "type": "custom",
+         "protocol": "https",
+         "port": 9480,
+         "url": "/"
+      },
+      "privilege": {
+         "accessible": "administrators",
+         "customizable": true
+      }
+   },
+   "register": {
+      "share-folder": [
+         {
+            "name": "RemoteRunner",
+            "description": "Remote Runner: sunuculardan indirilen dosyalar"
+         }
+      ],
+      "port": [9480],
+      "boot-priority": {
+         "start-order": 90,
+         "stop-order": 10
+      },
+      "prerequisites": {
+         "enable-service": [],
+         "restart-service": []
+      }
+   }
+}

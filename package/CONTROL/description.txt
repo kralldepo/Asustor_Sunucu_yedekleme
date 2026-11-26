@@ -1,0 +1,3 @@
+Remote Runner: Sunuculara SSH ile bağlanır, belirlediğiniz saatlerde .sh / perl scriptlerini çalıştırır ve oluşan dosyaları (yedekler, raporlar, ses kayıtları) NAS'a indirir. Zamanlama, canlı log, çalıştırma geçmişi, sunucu erişim izleme ve e-posta / Telegram bildirimleri içerir.
+
+Remote Runner connects to servers over SSH, runs your scripts on a schedule and downloads the produced files to the NAS, with live logs, history, server monitoring and e-mail / Telegram notifications.

@@ -1,0 +1,41 @@
+1.0.7
+- Hosting yedeği çok daha hızlı. Hızlı mod: site adresi girilmişse geçici PHP yardımcısı klasörleri hostingin kendi diskinde tarar (binlerce klasör için ayrı FTP bağlantısı yerine tek istek) ve dosyaları toplu paketler halinde gönderir. Hostingde dosya oluşmaz; PHP'nin okuyamadığı ve 256 MB'tan büyük dosyalar FTP ile alınır.
+- Değişmeyen dosyalar (aynı boyut ve değişiklik zamanı) önceki yedeğin zip'inden kopyalanır (sağlama toplamı kontrol edilerek); yalnızca yeni ve değişen dosyalar indirilir. Arşiv her seferinde yine tam olur. Görevde kapatılabilir.
+- FTP ile tarama ve indirme 6 bağlantıyla yapılıyor (önceden 3).
+- Site adresi artık veritabanı yönteminden bağımsız (Hosting → "Site ve hızlı yedek"); bağlantı testi hızlı modu da dener.
+- Düzeltme: PHP yardımcısı hızlı modda dosya yedeğine girmiyor.
+
+1.0.6
+- Hosting yedeği "Dosyalar listeleniyor" aşamasında takılı kalabiliyordu: FTP komut ve veri bağlantılarında süre sınırı yoktu. Artık sunucu 2 dakika cevap vermezse işlem hata verir; o klasör yeni bağlantıyla bir kez daha denenir. Görev durdurulunca FTP işlemleri hemen kesilir.
+- Dosya listeleme 3 bağlantıyla paralel yapılıyor (FTP+TLS'de her klasör ayrı şifreli bağlantı istediği için büyük sitelerde belirgin hızlanma). Tarama sırasında 15 saniyede bir "Taranıyor: … klasör, … dosya" satırı yazılıyor; arayüzde klasör/dosya sayısı görünüyor.
+- Klasör olarak görünen kısayol döngülerine karşı derinlik sınırı.
+
+1.0.5
+- Düzeltme: NAS klasör seçici, önerilen hedef klasör henüz yoksa ("Klasör okunamadı: … no such file or directory") boş kalıyor ve klasör seçilemiyordu. Artık en yakın var olan klasörde açılıyor; önerilen klasör için "Oluştur ve seç" düğmesi var.
+
+1.0.4
+- Yeni: Hostingler. Web hostingdeki (cPanel, Plesk, DirectAdmin…) dosyalar FTP / FTP+TLS / SFTP ile, veritabanları PHP yardımcısı, uzak MySQL veya SSH (mysqldump) ile yedeklenir. Zip NAS'ta oluşturulur; hostingde arşiv veya geçici dosya oluşmaz.
+- Hosting testi: FTP, web kökü ve her veritabanı denenir; FTP/site sertifikası gösterilip onaylanabilir; "WordPress'ten bul" veritabanı bilgilerini wp-config.php'den doldurur.
+- Hosting yedeği görevi: klasör seçimi, hariç tutma desenleri, sıkıştırma seviyesi, zamanlama, son N yedeği saklama, canlı ilerleme ve bildirim.
+- Görevler sayfasında "Hosting yedeği" düğmesi; Panel ve geçmiş hosting görevlerini de gösterir.
+
+1.0.3
+- Panel yeniden tasarlandı: genel durum özeti, sıradaki çalıştırma, 7 günlük başarı oranı ve indirilen veri, her görev için son 14 günün sonuç şeridi, günlük indirilen veri grafiği. Telefonda yana taşma giderildi.
+- Görevler sayfasında çalışan göreve tıklayınca Geçmiş'teki gibi canlı log ve ilerleme penceresi açılıyor; aşama, indirme yüzdesi ve geçen süre tabloda görünüyor.
+- Telegram: "Chat ID'yi bul" düğmesi bota yazan kişi ve grupları listeler. Chat ID'ye botun kendi ID'si yazılırsa kayıt engellenir. Telegram hataları Türkçe açıklanır.
+- Telegram: geçici internet veya Telegram hatasında bildirim 3 kez daha denenir. Grup süper gruba dönüşürse yeni chat ID'ye gönderilip kaydedilir.
+- Bildirimin iletilip iletilmediği görevin loguna ve Ayarlar'daki "Son gönderim" satırına yazılır.
+- Güncellemeden sonra tarayıcı eski arayüzü önbellekten göstermez.
+
+1.0.2
+- Sunucudaki geçici dosyaların (zip'ler dahil) silindiği artık loga yazılıyor ("... silindi, X boşaldı").
+- Bağlantı koptuğu için sunucuda kalmış 8 günden eski geçici klasörler sonraki çalıştırmada temizleniyor.
+- Boşluk içeren "sunucudaki geçici klasör" yolları destekleniyor.
+
+1.0.1
+- Büyük klasörler (ör. ses kayıtları) sunucuda GNU find ile, zaman filtresiyle listelenir; NAS belleği yorulmaz.
+- "Daha önce indirilenleri atla": NAS'ta aynı boyut ve tarihle duran dosyalar da atlanır.
+- Oturumlar uygulama yeniden başlayınca (güncelleme vb.) korunur.
+
+1.0.0
+- İlk sürüm: SSH ile script çalıştırma, SFTP ile NAS'a indirme, zamanlama, canlı log, geçmiş, sunucu izleme, e-posta ve Telegram bildirimleri.

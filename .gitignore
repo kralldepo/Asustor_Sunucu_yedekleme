@@ -1,0 +1,12 @@
+# Derleme çıktıları — paketler GitHub Releases'ta yayınlanır
+/build/
+/dist/
+*.apk
+
+# Yerel geliştirme verileri (go run . -data ./devdata ...)
+/data/
+/devdata/
+/devvol/
+
+# macOS
+.DS_Store
