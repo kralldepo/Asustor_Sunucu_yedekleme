@@ -14,6 +14,7 @@ Backs up web hostings (cPanel, Plesk, DirectAdmin…) as files + databases. All 
 [![Architecture](https://img.shields.io/badge/arch-ARM64%20%7C%20x86--64-5b6472)](#installation)
 [![Go](https://img.shields.io/github/go-mod/go-version/kralldepo/Asustor_Sunucu_yedekleme?logo=go&logoColor=white)](go.mod)
 [![Downloads](https://img.shields.io/github/downloads/kralldepo/Asustor_Sunucu_yedekleme/total?label=downloads&color=1f883d)](https://github.com/kralldepo/Asustor_Sunucu_yedekleme/releases)
+[![License: MIT](https://img.shields.io/badge/license-MIT-8a63d2)](LICENSE)
 
 [Türkçe](README.md) · **English**
 
@@ -48,6 +49,7 @@ Backs up web hostings (cPanel, Plesk, DirectAdmin…) as files + databases. All 
 - [Troubleshooting](#troubleshooting)
 - [Development](#development)
 - [Changelog](#changelog)
+- [License](#license)
 
 ---
 
@@ -629,3 +631,8 @@ Integration tests (Docker):
 
 Latest release **1.0.7** — much faster hosting backups (fast mode, reuse from the previous backup, 6 parallel FTP connections).
 All changes (Turkish): [`package/CONTROL/changelog.txt`](package/CONTROL/changelog.txt) · [Releases](https://github.com/kralldepo/Asustor_Sunucu_yedekleme/releases)
+
+## License
+
+[MIT](LICENSE) © 2026 kralldepo — free to use, modify and distribute; keep the copyright and license notice.
+The software is provided "as is", without warranty of any kind; test your backups by restoring them regularly.

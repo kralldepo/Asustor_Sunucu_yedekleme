@@ -14,6 +14,7 @@ Web hostinglerinizi (cPanel, Plesk, DirectAdmin…) dosyalar + veritabanı olara
 [![Mimari](https://img.shields.io/badge/mimari-ARM64%20%7C%20x86--64-5b6472)](#kurulum)
 [![Go](https://img.shields.io/github/go-mod/go-version/kralldepo/Asustor_Sunucu_yedekleme?logo=go&logoColor=white)](go.mod)
 [![İndirme](https://img.shields.io/github/downloads/kralldepo/Asustor_Sunucu_yedekleme/total?label=indirme&color=1f883d)](https://github.com/kralldepo/Asustor_Sunucu_yedekleme/releases)
+[![Lisans: MIT](https://img.shields.io/badge/lisans-MIT-8a63d2)](LICENSE)
 
 **Türkçe** · [English](README.en.md)
 
@@ -48,6 +49,7 @@ Web hostinglerinizi (cPanel, Plesk, DirectAdmin…) dosyalar + veritabanı olara
 - [Sorun giderme](#sorun-giderme)
 - [Geliştirme](#geliştirme)
 - [Sürüm geçmişi](#sürüm-geçmişi)
+- [Lisans](#lisans)
 
 ---
 
@@ -627,3 +629,8 @@ Entegrasyon testleri (Docker):
 
 Son sürüm **1.0.7** — hosting yedeği çok daha hızlı (hızlı mod, önceki yedekten kopyalama, 6 paralel FTP bağlantısı).
 Tüm değişiklikler: [`package/CONTROL/changelog.txt`](package/CONTROL/changelog.txt) · [Releases](https://github.com/kralldepo/Asustor_Sunucu_yedekleme/releases)
+
+## Lisans
+
+[MIT](LICENSE) © 2026 kralldepo — kullanmak, değiştirmek ve dağıtmak serbesttir; telif ve lisans notu korunmalıdır.
+Yazılım "olduğu gibi", hiçbir garanti olmadan sunulur; yedeklerinizi düzenli olarak geri yükleyerek test edin.
